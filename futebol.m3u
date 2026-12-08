@@ -1,17 +1,17 @@
 #EXTM3U
-#EXTINF:0 type="stream",SPORTV
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",SPORTV
 http://bravepix.com:80/19877422/12843134/1769997.m3u8
-#EXTINF:0 type="stream",ESPN
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",ESPN
 http://45.185.15.154:9080/cloud/stream/59/index.m3u8
-#EXTINF:0 type="stream",MAX1
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",MAX1
 http://bravepix.com:80/19877422/12843134/1900852.m3u8
-#EXTINF:0 type="stream",MAX2
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",MAX2
 http://179.0.44.23:22080/SPACE/playlist.m3u8
-#EXTINF:0 type="stream",MAX3
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",MAX3
 http://bravepix.com:80/19877422/12843134/2810685.m3u8
-#EXTINF:0 type="stream",Paramount+
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",Paramount+
 http://bravepix.com:80/19877422/12843134/7387755.m3u8
-#EXTINF:0 type="stream",COMBATE
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",COMBATE
 http://bravepix.com:80/19877422/12843134/3808320.m3u8
-#EXTINF:0 type="stream",Amazon Prime
+#EXTINF:0 type="stream" tvg-logo="http://lgfp.one/NOI7",Amazon Prime
 http://bravepix.com:80/19877422/12843134/3801877.m3u8
