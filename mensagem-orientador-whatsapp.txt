@@ -1,0 +1,19 @@
+Professor, boa tarde! Tudo bem? Queria iniciar a conversa sobre o tema do meu pré-projeto. Segue um resumo rápido:
+
+*Artigo de referência:* "The MVTec AD 2 Dataset" (Heckler-Kram et al., IJCV 2026), o novo benchmark de detecção não supervisionada de anomalias industriais. As imagens têm de 2,6 a 5 MP, os defeitos são minúsculos e há mudança de iluminação no teste. O estado da arte fica abaixo de 60% de AU-PRO, contra 97,8% no MVTec AD original.
+
+*Baseline:* HiFRA-AD (Symmetry, nov/2026). Faz uma passada global em baixa resolução e reavalia em resolução maior só 4 regiões, escolhidas pelos picos do mapa de anomalia reduzido. Ganha localização com cerca de 2× o custo, em vez das mais de 10× da inferência em alta resolução.
+
+*Lacuna:* a escolha das regiões depende do mapa reduzido, então o método não acha os defeitos que somem na redução. O próprio artigo mede só 28,5% de cobertura para defeitos pequenos e fracos, e isso no MVTec AD original; no MVTec AD 2 essa cobertura nunca foi medida. Ele também corta as bordas da imagem e não avalia a mudança de iluminação nem o desempenho depois do limiar (SegF1), que são justamente pontos em aberto do MVTec AD 2.
+
+*Proposta de tese:* inspeção em alta resolução sob orçamento de computação. Um rastreador barato, em resolução nativa e no domínio da frequência, normalizado contra iluminação, decide onde gastar a computação cara. Depois, uma decisão (limiar) calibrada só com imagens normais e que continue válida quando a luz muda.
+
+*Metodologia:*
+1) Piloto (6–8 semanas): medir no MVTec AD 2 a cobertura de defeitos da seleção por mapa reduzido contra o rastreador em frequência (wavelets), com a mesma área processada.
+2) Detector forte (DINOv2, sem treino) aplicado só nas regiões escolhidas, com orçamento adaptativo por imagem.
+3) Limiar conformal e recalibração sob iluminação nova.
+Avaliação: SegF1, AU-PRO 0,05, robustez entre iluminação regular e alterada, latência e memória numa GPU de 6 GB (hardware restrito).
+
+*Resultado esperado:* cobrir pelo menos o dobro dos defeitos pequenos e fracos com a mesma área processada, e atingir cerca de 95% do SegF1 da inferência densa em resolução nativa com no máximo 25% do custo, reduzindo à metade a perda sob iluminação nova. O plano é fechar a tese em 3 artigos, e o piloto já rende um artigo de workshop mesmo se o resultado for negativo.
+
+Preparei um documento de 8 páginas com os detalhes e posso enviar. Quando o senhor teria um horário para conversarmos?
